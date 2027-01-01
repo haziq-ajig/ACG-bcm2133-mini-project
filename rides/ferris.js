@@ -1,12 +1,15 @@
 // ########################################### //
 // rides/ferris.js
+// CD25108 MUHAMMAD YUNUS BIN YA"AKOB //
 // Ride 1: Ferris wheel (smart cube-based design)
-//MUHAMMAD YUNUS BIN YA'AKOB CD25108
+//
 // Parent 1 : support legs + spinning wheel (hub, 12 rim segments, 8 spokes) -> 25 cubes
+//            -> the wheel rotates around its hub
 // Child 1  : 6 cabins hanging from the rim (hanger + gondola cabin)         -> 12 cubes
+//            -> inherit the wheel spin, stay upright and swing like pendulums
 // Total    : 37 cubes (matches the group plan)
 // ########################################### //
-
+ 
 var F1_DEG = Math.PI / 180;
 
 // World position on the funfair base plate
@@ -22,6 +25,12 @@ function f1FaceColors(r, g, b, a) {
     var c = [];
     for (var i = 0; i < 6; ++i) { c.push([r, g, b, a]); }
     return c;
+}
+
+function f1RenderScene() {
+    if (typeof main === "function") {
+        main();
+    }
 }
 
 // ########################################### //
@@ -45,7 +54,7 @@ function stopParent1() {
 
 function animateWheelMoveLoop() {
     f1WheelMove = (f1WheelMove + (f1WheelSpeed * 0.01)) % (Math.PI * 2);
-    if (typeof main === "function") main();
+    f1RenderScene();
 }
 
 function speedParent1() {
@@ -55,7 +64,7 @@ function speedParent1() {
 
 var f1ParentRed = true, f1ParentAlpha = 1.0;
 
-function f1ParentColors() { // stays red by default <-> blue, with slider alpha
+function f1ParentColors() { // red <-> blue, with alpha from the slider
     var rgb = f1ParentRed ? [0.9, 0.12, 0.12] : [0.1, 0.35, 0.9];
     return f1FaceColors(rgb[0], rgb[1], rgb[2], f1ParentAlpha);
 }
@@ -68,7 +77,7 @@ function colorParent1() {
 function alphaParent1() {
     f1ParentAlpha = (parseFloat(document.getElementById("alphaParent1").value) || 0) / 10;
     document.getElementById("aP1Label").innerHTML = f1ParentAlpha.toFixed(1);
-    if (typeof main === "function") main();
+    f1RenderScene();
 }
 
 // ########################################### //
@@ -92,7 +101,7 @@ function stopChild1() {
 
 function animateSwingMoveLoop() {
     f1SwingMove = (f1SwingMove + (f1SwingSpeed * 0.05)) % (Math.PI * 2);
-    if (typeof main === "function") main();
+    f1RenderScene();
 }
 
 function speedChild1() {
@@ -109,7 +118,7 @@ function f1ChildColors() { // yellow <-> green, synced with parent alpha
 
 function colorChild1() {
     f1ChildYellow = !f1ChildYellow;
-    if (typeof main === "function") main();
+    f1RenderScene();
 }
 
 // ########################################### //
@@ -148,6 +157,9 @@ function f1BuildMatrix(parentMat, pos, rotZ, scale) {
 }
 
 function drawFerris(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ, cubePositions) {
+    if (!gl || !programInfo) return;
+
+    // World placement: mouse-drag rotation + position on the plate
     var baseMatrix = mat4.create();
     mat4.rotateX(baseMatrix, baseMatrix, rotateX);
     mat4.rotateY(baseMatrix, baseMatrix, rotateY);
@@ -177,7 +189,13 @@ function drawFerris(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ
     var wheelMatrix = f1BuildMatrix(baseMatrix, [0, F1_HUB, 0], f1WheelMove, null);
 
     // Hub (1 cube)
-    f1DrawBox(gl, programInfo, parentBuffers, f1BuildMatrix(wheelMatrix, null, 0, [0.58, 0.58, 0.68]), projectionMatrix);
+    f1DrawBox(
+        gl,
+        programInfo,
+        parentBuffers,
+        f1BuildMatrix(wheelMatrix, null, 0, [0.58, 0.58, 0.68]),
+        projectionMatrix
+    );
 
     // Rim: 12 tangential segments (12 cubes)
     var rimHalfLen = F1_R * Math.sin(Math.PI / 12) + 0.08;
@@ -205,7 +223,19 @@ function drawFerris(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ
         var swing = Math.sin(f1SwingMove + c * 0.9) * 0.38;
 
         var cabinMatrix = f1BuildMatrix(baseMatrix, [px, py, 0], swing, null);
-        f1DrawBox(gl, programInfo, childBuffers, f1BuildMatrix(cabinMatrix, [0, -0.38, 0], 0, [0.06, 0.38, 0.06]), projectionMatrix);
-        f1DrawBox(gl, programInfo, childBuffers, f1BuildMatrix(cabinMatrix, [0, -1.04, 0], 0, [0.48, 0.30, 0.40]), projectionMatrix);
+        f1DrawBox(
+            gl,
+            programInfo,
+            childBuffers,
+            f1BuildMatrix(cabinMatrix, [0, -0.38, 0], 0, [0.06, 0.38, 0.06]),
+            projectionMatrix
+        );
+        f1DrawBox(
+            gl,
+            programInfo,
+            childBuffers,
+            f1BuildMatrix(cabinMatrix, [0, -1.04, 0], 0, [0.48, 0.30, 0.40]),
+            projectionMatrix
+        );
     }
 }
