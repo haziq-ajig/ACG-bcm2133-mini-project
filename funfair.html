@@ -10,13 +10,12 @@
     <script src="rides/ship.js"></script>
     <script src="rides/teacups.js"></script>
     <script>
-        // ########################################### //
+
         // Funfair scene: all four rides
-        //   1 Ferris wheel  (rides/ferris.js)
-        //   2 Carousel      (AHMAD LUTFIL HADI BIN MOHAMMAD FAISAL)
-        //   3 Pirate ship   (rides/ship.js)
+        //   1 Ferris wheel  (MUHAMMAD YUNUS BIN YA'AKOB CD25108)
+        //   2 Carousel      (AHMAD LUTFIL HADI BIN MOHAMMAD FAISAL CD21014)
+        //   3 Pirate ship   (MUHAMMAD LUQMAN BIN HAMED FB25068)
         //   4 Teacups       (MUHAMMAD HAZIQ BIN HALIZAM CD25025)
-        // ########################################### //
 
         var canvas;
         var rotateX = 0, rotateY = 0, rotateZ = 0;
@@ -140,7 +139,6 @@
             const zFar = 100.0;
 
             // Camera translation and tilt are combined with the perspective matrix,
-            // the same way Project.html does it.
             const projectionMatrix = mat4.create();
             mat4.perspective(projectionMatrix, fieldOfView, aspect, zNear, zFar);
             mat4.translate(projectionMatrix, projectionMatrix, [0, -1, -camZ]);
@@ -167,19 +165,15 @@
             drawParkEnvironment(gl, programInfo, projectionMatrix, positionsBox);
 
             // DRAW FERRIS WHEEL (rides/ferris.js)
-            // ###################################################### //
             drawFerris(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ, positionsBox);
 
             // DRAW CAROUSEL (rides/carousel.js)
-            // ###################################################### //
             drawCarousel(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ, positionsBox);
 
             // DRAW PIRATE SHIP (rides/ship.js)
-            // ###################################################### //
             drawShip(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ, positionsBox);
 
             // DRAW TEACUPS (rides/teacups.js)
-            // ###################################################### //
             drawTeacups(gl, programInfo, projectionMatrix, rotateX, rotateY, rotateZ, positionsBox);
         }
 
@@ -232,9 +226,7 @@
             drawEnvironmentCube(gl, programInfo, projectionMatrix, positions, "signBoard", [0.12,0.28,0.38,1], 0, 1.45, 9.25, 1.35, 0.42, 0.12);
         }
 
-        // ########################################### //
         // Mouse drag rotation
-        // ########################################### //
         function doMouseDown(evt) {
             if (dragging) return;
             dragging = true;
@@ -272,9 +264,7 @@
             main();
         }
 
-        // ########################################### //
         // CAMERA & PROJECTION functions
-        // ########################################### //
         function resetCamera() {
             camFov = 45; camRotX = 40; camZ = 34;
             document.getElementById("c1Value").value = 45;
@@ -307,9 +297,7 @@
             main();
         }
 
-        // ########################################### //
         // WebGL helpers (same as Project.html)
-        // ########################################### //
         function initBuffers(gl, positions, faceColors) {
             const positionBuffer = gl.createBuffer();
             gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
@@ -500,9 +488,9 @@
     <div><b>OBJECT TRANSFORMATION & COLOR</b></div>
     <table width="1040" cellpadding="0" cellspacing="5" border="0" align="center">
         <tr>
-            <!-- RIDE 1: FERRIS WHEEL -->
+            <!-- RIDE 1: FERRIS WHEEL  (MUHAMMAD YUNUS BIN YA'AKOB CD25108)-->
             <td align="center" width="25%">
-                <div class="objLabel">1. Ferris Wheel</div><br>
+                <div class="objLabel">1.CD25108 YUNUS: Ferris Wheel</div><br>
                 <input type="button" id="stopParent1" value="Stop Ferris Wheel" onclick="stopParent1()" style="margin-bottom: 5px;">
                 &nbsp;[ <span id="sP1Label">1</span> ]
                 <br><input oninput="speedParent1()" id="speedParent1" type="range" min="1" max="10" value="1" style="width: 80%">
@@ -519,7 +507,7 @@
 
             <!-- RIDE 2: CAROUSEL (CD21014 AHMAD LUTFIL HADI) -->
             <td align="center" width="25%">
-                <div class="objLabel">2. Carousel</div><br>
+                <div class="objLabel">2.CD21014 AHMAD LUTFIL HADI: Carousel</div><br>
                 <input type="button" id="stopParent2" value="Stop Carousel" onclick="stopParent2()" style="margin-bottom: 5px;">
                 &nbsp;[ <span id="sP2Label">1</span> ]
                 <br><input oninput="speedParent2()" id="speedParent2" type="range" min="1" max="10" value="1" style="width: 80%">
@@ -534,9 +522,9 @@
                 <br><input oninput="alphaParent2()" id="alphaParent2" type="range" min="0" max="10" value="10" style="width: 80%">
             </td>
 
-            <!-- RIDE 3: PIRATE SHIP -->
+            <!-- RIDE 3: PIRATE SHIP (MUHAMMAD LUQMAN BIN HAMED FB25068)-->
             <td align="center" width="25%">
-                <div class="objLabel">3. Pirate Ship</div><br>
+                <div class="objLabel">3.FB25068 LUQMAN: Pirate Ship</div><br>
                 <input type="button" id="stopParent3" value="Stop Pirate Ship" onclick="stopParent3()" style="margin-bottom: 5px;">
                 &nbsp;[ <span id="sP3Label">1</span> ]
                 <br><input oninput="speedParent3()" id="speedParent3" type="range" min="1" max="10" value="1" style="width: 80%">
@@ -551,7 +539,7 @@
                 <br><input oninput="alphaParent3()" id="alphaParent3" type="range" min="0" max="10" value="10" style="width: 80%">
             </td>
 
-            <!-- RIDE 4: TEACUPS -->
+            <!-- RIDE 4: TEACUPS (MUHAMMAD HAZIQ BIN HALIZAM CD25025)-->
             <td align="center" width="25%">
                 <div class="objLabel">4.CD25025 HAZIQ: Teacups</div><br>
                 <input type="button" id="stopParent4" value="Stop Teacups Platform" onclick="stopParent4()" style="margin-bottom: 5px;">
